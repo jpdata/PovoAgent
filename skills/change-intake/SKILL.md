@@ -18,13 +18,11 @@ Collect all information needed to work on an **existing project** through an int
 
 ## Pre-Intake Check
 
-Before starting the conversation, read the project's cache and documents in this order:
+Before starting the conversation, read relevant current-state project context in this order:
 
-1. **`PROJECT_CACHE.md`** — Read first. If it exists and is fresh, use it as the primary source for project metadata, architecture map, domain map, and file index. This avoids redundant tool calls. If it's stale (>30 days), ask the user:
-
-> "The project cache is over 30 days old. Would you like me to re-assess the project first to refresh it?"
-
-2. **`PROJECT_INTAKE.md`**, **`PROJECT_PLAN.md`**, design documents, and `SPEC_*.md` — Read after the cache to fill in any gaps.
+1. **`PROJECT_CACHE.md`** — If it exists, use it as a starting map for the current structure, component responsibilities, relationships, flows, boundaries, and contracts. Validate relevant claims against source and project documents; do not classify it as stale based on age.
+2. **`PROJECT_INTAKE.md`**, **`PROJECT_PLAN.md`**, design documents, and `SPEC_*.md` — Read to fill in context and verify the intended behavior.
+3. **`PROJECT_HISTORY.md`** — Do not read by default. Consult only if chronology or prior decision rationale is relevant to the request.
 
 If available, read the existing project documents to pre-fill as much context as possible. This reduces repetitive questions.
 
@@ -385,4 +383,5 @@ The technology pattern and architecture style are read from the existing project
 - **`implementation`** — Always invoked after intake to apply the change.
 - **`testing`** — Always invoked after intake to validate the change.
 - **`review`** — Always invoked after intake to validate compliance. For refactors, also invoked before implementation.
-- **`PROJECT_CACHE.md`** — Read in Pre-Intake Check to skip redundant file scans. Invalidates stale caches (>30 days).
+- **`PROJECT_CACHE.md`** — Optional current-state map read in Pre-Intake Check; verify relevant details against source.
+- **`PROJECT_HISTORY.md`** — Optional chronological record, consulted only when historical context is relevant; not required for intake.

@@ -10,11 +10,10 @@ Define decoupled architecture, UI/UX proposals, data modeling, and APIs, followi
 ## Workflow
 
 ### Pre-Step — Read Project Cache
-1. If `PROJECT_CACHE.md` exists in the project root, read it first to obtain the architecture map, file index, and domain map.
-2. **If fresh** (≤ 30 days old): Use the cache as the primary source for architecture context — layer boundaries, cross-layer contracts, key directories. This avoids re-scanning the entire project.
-3. **If stale** (> 30 days old): Note potential drift but continue using the cache. Inform the user:
-   > "The project cache is stale. Consider re-assessing the project to refresh it."
-4. **If absent**: Proceed without the cache. The agent will scan the project structure directly.
+1. If `PROJECT_CACHE.md` exists in the project root, use it as a starting map for component purpose, architecture boundaries, flows, and contracts.
+2. Validate the relevant areas against source code and current project documents; the cache describes intended/current context but does not override implementation evidence.
+3. If absent, proceed by examining the project structure directly.
+4. Do not use elapsed time to classify the cache as stale or ask for reassessment. Do not read `PROJECT_HISTORY.md` unless historical rationale is relevant to the design task.
 
 ### Step 0 — Confirm Architecture Style
 1. Read the Analysis Plan document to identify the architecture style. Cross-reference with the Architecture Map in `PROJECT_CACHE.md` if available.

@@ -18,9 +18,9 @@ Transform the Design Document into a set of formal **Specification Documents** �
 ## Workflow
 
 ### Pre-Step — Read Project Cache
-1. If `PROJECT_CACHE.md` exists, read it to understand the project's domain map, existing contracts, and aggregate roots — this ensures new specifications align with existing domain boundaries.
-2. **If fresh**: Use the Domain Map (aggregate roots, domain services) and the Import/Export Map (cross-module contracts) to write specs that respect existing boundaries.
-3. **If stale or absent**: Proceed without it; rely on the Design Document and Analysis Plan.
+1. If `PROJECT_CACHE.md` exists, use it as a starting map of current domain concepts, component responsibilities, flows, boundaries, and contracts.
+2. Verify relevant claims against the Design Document, Analysis Plan, and implementation where available; align specifications with current domain ownership and allowed dependencies.
+3. If absent, proceed using the Design Document and Analysis Plan. Do not classify the cache by age or read `PROJECT_HISTORY.md` unless prior decision rationale is necessary.
 
 ### Step 1 — Read Design Document
 1. Read the Design Document to identify the architecture style (Clean Architecture or Vertical Slice Architecture).

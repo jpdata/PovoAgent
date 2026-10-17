@@ -314,8 +314,20 @@ if compgen -G "$AGENT_SOURCE_DIR/*.agent.md" > /dev/null; then
 fi
 
 # 3. Lifecycle skills (generic)
-echo -e "${CYAN}[3/8] Lifecycle skills...${NC}"
+echo -e "${CYAN}[3/8] Lifecycle skills and project schemas...${NC}"
 copy_tree_safe "$SKILLS_DIR" "$TARGET/$SKILLS_TARGET_DIR" "Lifecycle skills"
+mkdir -p "$TARGET/templates"
+for template_name in "project-cache.md" "project-history.md"; do
+    template_source="$TEMPLATES_DIR/$template_name"
+    template_dest="$TARGET/templates/$template_name"
+    if [[ -f "$template_dest" ]] && [[ "$FORCE" != true ]]; then
+        echo -e "  ${YELLOW}[EXISTS] templates/$template_name — use -f to overwrite${NC}"
+    else
+        cp "$template_source" "$template_dest"
+        TOTAL_FILES=$((TOTAL_FILES + 1))
+        echo -e "  ${GREEN}[OK] templates/$template_name deployed${NC}"
+    fi
+done
 
 # 4. Pattern conventions
 MULTI_PATTERN=false
@@ -461,6 +473,10 @@ for pat in "${PATTERNS[@]}"; do
         IGNORE_ENTRIES+=("/conventions.md")
     fi
 done
+
+# Project context schemas
+IGNORE_ENTRIES+=("/templates/project-cache.md")
+IGNORE_ENTRIES+=("/templates/project-history.md")
 
 # Pattern agents and skills
 for pat in "${PATTERNS[@]}"; do

@@ -83,18 +83,15 @@ argument-hint: 'Project name, site type, and main features'
 - Content schemas live in collection config files instead of being duplicated.
 - CMS or API logic lives in services or adapters, not scattered through templates.
 
-## Generate Initial Project Cache
+## Create Initial Project Context
 
-Immediately after the project builds, generate the initial `PROJECT_CACHE.md` at the project root using the `templates/project-cache.md` template:
+After the project builds and is verified, create both project context files at the project root:
 
-1. **Metadata** — project name, pattern (`astro`), AI platform, architecture style, Generated date, Last Updated, and Stale After (Last Updated + 30 days).
-2. **Architecture Map** — fill the section that applies to the project's chosen structure (layers or slices) with the folders and key files just created, plus cross-module contracts as applicable.
-3. **File Index** — list entry points, config files, and key directories created during scaffolding with approximate file counts.
-4. **Domain Map / Symbol Index** — leave placeholder tables empty; they are populated incrementally as features are implemented.
-5. **Key Decisions & Constraints** — record the rendering model, integrations, and architecture choices from the Design phase.
-6. **Cache Refresh Log** — append the first entry: current date, trigger "Initial scaffold", and a short changes summary.
+1. Generate `PROJECT_CACHE.md` from `templates/project-cache.md`. Explain the actual project purpose and scaffolded areas: what routes, pages, components, content sources, services, integrations, and runtime units contain, why they exist, and how they relate. Describe the rendering/data flows, hydration boundaries, contracts, and current constraints. Distinguish implemented scaffold from planned feature behavior; do not invent unimplemented domain details.
+2. Add a compact navigation index for important entry points, configuration, and directories. Keep it secondary to the semantic explanation; do not add approximate file counts, expiration metadata, assessment IDs, or a change log.
+3. Generate `PROJECT_HISTORY.md` from `templates/project-history.md` with an initial dated entry for the project scaffold and its approved architecture choices, linking relevant intake/design documents when available.
 
-This makes the cache available to Implementation, Testing, and Review from the very first task, avoiding redundant codebase scans.
+The cache describes the current system and is revised in place when implementation materially changes its structure or meaning. The history records only notable events, decisions, and changes and is not read for routine tasks.
 
 ## Reference
 - Refer to `conventions.md` in the project root for Astro conventions.

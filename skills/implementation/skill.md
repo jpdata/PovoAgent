@@ -10,10 +10,9 @@ Develop decoupled code for front and back, applying patterns such as MVVM or Cle
 ## Workflow
 
 ### Pre-Step — Read Project Cache
-1. If `PROJECT_CACHE.md` exists, read it to get the file index, symbol index, and architecture map — this tells you exactly where each layer or slice lives and which files contain which symbols.
-2. **If fresh**: Use the File Index to locate files directly instead of scanning directories. Use the Symbol Index to find where classes, interfaces, and services are defined.
-3. **If stale**: Use it but note potential drift. Suggest a re-assessment after the task.
-4. **If absent**: Proceed without it.
+1. If `PROJECT_CACHE.md` exists, use it as a starting map of current component purpose, relationships, architecture boundaries, important flows, and navigation.
+2. Verify the affected area's files, contracts, and behavior against the current implementation before relying on cached descriptions.
+3. If absent, proceed by inspecting the project directly. Do not classify the cache by age or read `PROJECT_HISTORY.md` unless historical rationale is relevant.
 
 ### Step 0 — Confirm Architecture Style
 Read the Design Document to identify whether the project uses Clean Architecture or Vertical Slice Architecture. All subsequent steps follow the relevant path below.
@@ -101,13 +100,9 @@ Presentation logic must reside in components separated from business logic and b
 
 ## Update Project Cache
 
-After completing the implementation, update `PROJECT_CACHE.md` incrementally (if it exists):
+After implementation, if the change materially alters component responsibilities, structure, flows, contracts, or constraints, revise the affected sections of `PROJECT_CACHE.md` to describe the resulting current state. Remove superseded descriptions; do not append a dated update or change log. Keep navigation indexes concise and update them only where useful. If the file is absent, continue without it unless the workflow or user calls for its creation.
 
-1. Append a new entry to the **Cache Refresh Log** with the current date, the trigger (e.g., "Implementation of <feature>"), and a short changes summary.
-2. Update the **Symbol Index** with any new or changed classes, interfaces, services, or providers.
-3. Update the **File Index** with any new or removed files and directories.
-
-If `PROJECT_CACHE.md` does not exist yet (e.g., a new project where scaffolding was skipped), generate it from `templates/project-cache.md` after the task and suggest it to the user.
+Append a concise entry to `PROJECT_HISTORY.md` only for a notable completed change or decision. This is not required for routine implementation, and the history is not a prerequisite for implementation.
 
 ## Pattern Reference
 For technology-specific implementation details (folder structure, packages, code patterns), consult the active pattern's skills and `conventions.md`.

@@ -10,9 +10,9 @@ Perform a structured code review that validates architecture compliance, SOLID p
 ## Workflow
 
 ### Pre-Step — Read Project Cache
-1. If `PROJECT_CACHE.md` exists, read it to understand the project's architecture, layer/slice boundaries, and key files — this focuses the review on the correct structure.
-2. **If fresh**: Use the Architecture Map to validate that the implementation matches the documented structure. Use the Symbol Index to verify contracts and interfaces are respected.
-3. **If stale or absent**: Proceed without it; review against the Design Document and conventions only.
+1. If `PROJECT_CACHE.md` exists, use it as a starting explanation of component purpose, relationships, boundaries, flows, and relevant files.
+2. Verify the reviewed areas against implementation, specs, Design Document, and conventions; the cache does not replace source inspection.
+3. If absent, proceed using project documents and source. Do not classify the cache by age or read `PROJECT_HISTORY.md` unless historical decision context is relevant.
 
 ### Step 0 — Confirm Architecture Style
 Read the Design Document to identify whether the project uses Clean Architecture or Vertical Slice Architecture. All review criteria follow the relevant path below.
@@ -100,13 +100,9 @@ Read the Design Document to identify whether the project uses Clean Architecture
 
 ## Update Project Cache
 
-After completing the review, update `PROJECT_CACHE.md` incrementally (if it exists):
+After review, revise `PROJECT_CACHE.md` only when the review confirms a material change to the current structural or semantic model. Describe current responsibilities, boundaries, flows, contracts, and constraints; remove superseded facts instead of appending a dated entry.
 
-1. Append a new entry to the **Cache Refresh Log** with the current date, the trigger (e.g., "Review of <feature>"), and a short changes summary.
-2. Update the **Symbol Index** and **File Index** with any new or changed symbols and files confirmed during the review.
-3. Record any architecture decisions or constraints confirmed during the review in **Key Decisions & Constraints**.
-
-If `PROJECT_CACHE.md` does not exist yet, generate it from `templates/project-cache.md` after the task and suggest it to the user.
+Record a notable approved decision or completed milestone in `PROJECT_HISTORY.md` when appropriate. A review report or routine review does not require a history entry.
 
 ## Pattern Reference
 For technology-specific review criteria (framework idioms, pattern naming, file conventions), consult the active pattern's `conventions.md` and the `reviewer` sub-agent.

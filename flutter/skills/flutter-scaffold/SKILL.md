@@ -209,18 +209,15 @@ for the complete workflow.
 - `shared/` contains only infrastructure (routing, theming, DI setup).
 - Each slice can be compiled independently.
 
-## Generate Initial Project Cache
+## Create Initial Project Context
 
-Immediately after the structure compiles/verifies, generate the initial `PROJECT_CACHE.md` at the project root using the `templates/project-cache.md` template:
+After the scaffold structure compiles and is verified, create both project context files at the project root:
 
-1. **Metadata** — project name, pattern (`flutter`), AI platform, architecture style (Clean Architecture / Vertical Slice Architecture), Generated date, Last Updated, and Stale After (Last Updated + 30 days).
-2. **Architecture Map** — fill the Layer Overview (Clean Architecture) or Slice Overview (Vertical Slice Architecture) with the folders and key files just created, plus cross-layer/slice contracts and the dependency graph or shared kernel as applicable.
-3. **File Index** — list entry points, config files, and key directories created during scaffolding with approximate file counts.
-4. **Domain Map / Symbol Index** — leave placeholder tables empty; they are populated incrementally as features are implemented.
-5. **Key Decisions & Constraints** — record the architecture style, state management, and dependency-injection choices from the Design phase.
-6. **Cache Refresh Log** — append the first entry: current date, trigger "Initial scaffold", and a short changes summary.
+1. Generate `PROJECT_CACHE.md` from `templates/project-cache.md`. Explain the actual project purpose and the scaffolded areas: what each contains, why it exists, its ownership, how layers/slices and app/backend units relate, and the intended dependency, routing, and data flows. Document real contracts, boundaries, and current constraints. Distinguish implemented scaffold from planned feature behavior; do not invent unimplemented domain details.
+2. Add a compact navigation index for important entry points, configuration, and directories. Keep it secondary to the semantic explanation; do not add approximate file counts, expiration metadata, assessment IDs, or a change log.
+3. Generate `PROJECT_HISTORY.md` from `templates/project-history.md` with an initial dated entry for the project scaffold and its approved architecture choices, linking relevant intake/design documents when available.
 
-This makes the cache available to Implementation, Testing, and Review from the very first task, avoiding redundant codebase scans.
+The cache describes the current system and is revised in place when implementation materially changes its structure or meaning. The history records only notable events, decisions, and changes and is not read for routine tasks.
 
 ## Reference
 - Refer to `conventions.md` in the project root for Flutter conventions.

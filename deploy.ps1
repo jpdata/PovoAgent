@@ -352,9 +352,24 @@ if (Test-Path $agentSourceDir) {
 }
 
 # 3. Lifecycle skills (generic)
-Write-Host "[3/8] Lifecycle skills..." -ForegroundColor Cyan
+Write-Host "[3/8] Lifecycle skills and project schemas..." -ForegroundColor Cyan
 $targetSkills = Join-Path $Target $Config.SkillsDir
 $totalFiles += Copy-TreeSafe -Source $SkillsDir -Destination $targetSkills -Label "Lifecycle skills"
+$targetProjectTemplates = Join-Path $Target "templates"
+foreach ($templateName in @("project-cache.md", "project-history.md")) {
+    $templateSource = Join-Path $TemplatesDir $templateName
+    $templateDest = Join-Path $targetProjectTemplates $templateName
+    if ((Test-Path $templateDest) -and (-not $Force)) {
+        Write-Host "  [EXISTS] templates/$templateName - use -Force to overwrite" -ForegroundColor Yellow
+        continue
+    }
+    if (-not (Test-Path $targetProjectTemplates)) {
+        New-Item -ItemType Directory -Path $targetProjectTemplates -Force | Out-Null
+    }
+    Copy-Item -Path $templateSource -Destination $templateDest -Force
+    $totalFiles++
+    Write-Host "  [OK] templates/$templateName deployed" -ForegroundColor Green
+}
 
 # 4. Pattern conventions
 Write-Host "[4/8] Pattern conventions ($($Patterns -join ', '))..." -ForegroundColor Cyan
@@ -502,6 +517,10 @@ foreach ($pat in $Patterns) {
     $conventionsName = if ($Patterns.Count -gt 1) { "conventions-$pat.md" } else { "conventions.md" }
     $ignoreEntries += "/$conventionsName"
 }
+
+# Project context schemas
+$ignoreEntries += "/templates/project-cache.md"
+$ignoreEntries += "/templates/project-history.md"
 
 # Pattern agents and skills
 foreach ($pat in $Patterns) {

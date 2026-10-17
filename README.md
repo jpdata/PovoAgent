@@ -35,6 +35,8 @@ PovoAgent/
 │   └── pre-commit                    <-- Git hook: auto-version-bump on commit
 ├── templates/
 │   ├── povo.agent.md                 <-- Agent template (copilot/gemini/claude)
+│   ├── project-cache.md              <-- Current-state semantic cache schema
+│   ├── project-history.md            <-- Notable-event timeline schema
 │   └── opencode/
 │       └── povo.agent.md             <-- Agent template (opencode, opencode frontmatter)
 ├── platforms/                        <-- AI platform instruction templates
@@ -192,7 +194,7 @@ The deploy process:
 
 1. Copies the **platform template** (instructions file) into the target project.
 2. Copies the **agent template** (`templates/povo.agent.md`) into the platform's agents directory.
-3. Copies **lifecycle skills** into the platform's skills directory.
+3. Copies **lifecycle skills** into the platform's skills directory and the cache/history schemas (`project-cache.md`, `project-history.md`) into the target's `templates/` directory.
 4. Copies the **pattern's conventions** (`conventions.md`) into the target root.
 5. Copies the **pattern's agents and skills** into their platform-specific locations.
 6. Optionally deploys **Copilot Chat** integration (`.github/`, `.vscode/settings.json`, prompts) if `-CopilotChat` / `-c` flag is set. Skipped if primary platform is already copilot.
@@ -221,6 +223,9 @@ MyReactApp/
 │       └── react-testing/SKILL.md
 ├── AGENTS.md                         <-- Platform instructions
 ├── opencode.json                     <-- OpenCode project config
+├── templates/
+│   ├── project-cache.md              <-- Current-state semantic cache schema
+│   └── project-history.md            <-- Notable-event timeline schema
 ├── .gitignore                        <-- Updated with PovoAgent entries
 └── conventions.md                    <-- Pattern conventions
 ```
@@ -243,6 +248,9 @@ MyApp/
 │       ├── flutter-scaffold/SKILL.md
 │       ├── flutter-feature/SKILL.md
 │       └── flutter-testing/SKILL.md
+├── templates/
+│   ├── project-cache.md              <-- Current-state semantic cache schema
+│   └── project-history.md            <-- Notable-event timeline schema
 ├── .gitignore                        <-- Updated with PovoAgent entries
 └── conventions.md                    <-- Pattern conventions
 ```

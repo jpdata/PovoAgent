@@ -7,7 +7,7 @@ description: 'Run a structured code review: SOLID, decoupling, conventions, and 
 
 Run the PovoAgent review workflow.
 
-1. Read `PROJECT_CACHE.md` first (if fresh) for architecture context.
+1. Use `PROJECT_CACHE.md` as an orientation map for current architecture and component semantics; verify relevant details against the implementation.
 2. Invoke the `review` skill (delegates to the reviewer sub-agent).
 3. Check: SOLID compliance, layer decoupling, convention adherence, pattern correctness, and test coverage.
 4. Report blocking violations vs. non-blocking suggestions.

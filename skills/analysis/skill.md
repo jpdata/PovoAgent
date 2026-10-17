@@ -76,10 +76,11 @@ Perform a holistic audit of an existing project to identify improvement opportun
    - **Flows only** — User flows, data flows, API contracts, cross-slice communication.
 
 #### Step 2 — Gather Context
-1. Read available project documents: `PROJECT_INTAKE.md`, `PROJECT_PLAN.md`, `SPEC_*.md`, Design Document, **`PROJECT_CACHE.md`** (if it exists).
-2. If `PROJECT_CACHE.md` exists and is not stale, use it as the primary source for architecture map, domain map, and file index. This avoids re-scanning files already mapped.
-3. Read the active pattern's `conventions.md` for technology-specific standards.
-4. Identify the **architecture style** (Clean Architecture or Vertical Slice Architecture) from project documents or cache.
+1. Read available project documents: `PROJECT_INTAKE.md`, `PROJECT_PLAN.md`, `SPEC_*.md`, Design Document, and **`PROJECT_CACHE.md`** (if it exists).
+2. Use the cache as a starting map of current component responsibilities, relationships, domain concepts, flows, boundaries, and navigation. Validate relevant claims against source code and current project documents; elapsed time alone does not make it stale.
+3. Do not read `PROJECT_HISTORY.md` by default. Consult it only when chronology or prior decision rationale is relevant to the assessment.
+4. Read the active pattern's `conventions.md` for technology-specific standards.
+5. Identify the **architecture style** (Clean Architecture or Vertical Slice Architecture) from project documents, implementation, or cache.
 
 #### Step 3 — Architecture Assessment
 Review the codebase for architecture compliance:
@@ -140,34 +141,22 @@ Output: Flow findings table (severity, category, finding, recommendation).
 #### Step 8 — Generate / Update Project Cache
 After the Assessment Report is approved (and optionally after CRs are generated), produce or update `PROJECT_CACHE.md`:
 
-1. **If `PROJECT_CACHE.md` does not exist:** Generate a full cache using the `templates/project-cache.md` template.
-2. **If `PROJECT_CACHE.md` exists:** Update the file with new/revised information. Keep the previous entry in the **Cache Refresh Log** and append a new entry with the current date and changes summary.
-3. **Populate these sections** based on the project's architecture style:
+1. Generate or reconcile `PROJECT_CACHE.md` from `templates/project-cache.md`, describing the current implementation rather than assessment chronology.
+2. **Populate these sections** based on the project's architecture style:
 
    | Section | Clean Architecture | Vertical Slice Architecture |
    |---|---|---|
-   | Metadata | Project name, pattern, platform, dates | Same |
-   | Architecture Map → Layer/Slice Overview | Layers + key files per layer | Slices + endpoints + handler + data access per slice |
-   | Architecture Map → Cross-Layer/Slice Contracts | Interfaces between layers | Contracts between slices + type (Event, Mediator, Shared Kernel) |
-   | Architecture Map → Dependency Graph | Text diagram of layer dependencies | (None — slices are independent by design) |
-   | Architecture Map → Shared Kernel | (None — not applicable to CA) | Shared types, enums, utilities across slices |
-   | Domain Map → Aggregate Roots | Root entities + files + invariants | Same (slices own their aggregates) |
-   | Domain Map → Domain Services | Services + files + consumers | Same |
-   | Domain Map → Business Rules Summary | Concise summary of cross-cutting rules | Same |
-   | File Index → Config & Entry Points | Entry point file + config files | Same |
-   | File Index → Key Directories | Directories + descriptions + approx. file counts | Same |
-   | File Index → Test Files | Test projects/dirs + coverage scope + approx. test count | Same |
-   | Key Decisions & Constraints | Architecture decisions + known constraints | Same |
-   | Cache Refresh Log | Append new entry with trigger, assessment ID, changes summary | Same |
+   | Project identity | Project name, pattern, architecture style | Same |
+   | Project shape and purpose | Actual layers, modules, major units, responsibilities, and why boundaries exist | Actual slices, modules, major units, ownership, and why boundaries exist |
+   | Architecture and dependency flow | Real layer dependencies, contracts, and execution flow | Slice ownership, cross-slice contracts, and execution flow |
+   | Domain and product model | Concepts, invariants, state transitions, and related layers | Concepts, invariants, state transitions, and owning slices |
+   | Contracts and boundaries | Current interfaces, APIs, schemas, and compatibility constraints | Current inter-slice/external contracts and compatibility constraints |
+   | Operational context | Entry points, persistence, integrations, configuration, cross-cutting concerns | Same |
+   | Navigation index | Only key files, symbols, and tests useful for orientation | Same |
+   | Current decisions and constraints | Only decisions still shaping the current system; no dates or superseded alternatives | Same |
 
-4. **Set the stale date:** `Last Updated + 30 days`.
-5. **Record the Assessment ID** in the Metadata section for traceability.
-6. Save `PROJECT_CACHE.md` in the project root (alongside `PROJECT_INTAKE.md`).
-
-**Cache freshness rules:**
-- **Fresh** (Last Updated within 30 days): All skills can rely on the cache and skip redundant file scans.
-- **Stale** (Last Updated > 30 days): The next time any skill reads it, suggest a re-assessment to the user.
-- **Invalidated by change:** When a significant change is completed (new feature, refactor, new slice/layer), update the cache incrementally by appending a refresh log entry and updating affected sections.
+3. Save the reconciled `PROJECT_CACHE.md` in the project root. Do not add expiry dates, freshness states, assessment IDs, refresh logs, or chronological changes.
+4. If the assessment results in a notable decision or milestone, add an appropriate separate entry to `PROJECT_HISTORY.md`; do not require history to perform the assessment.
 
 ### Mode 2 Inputs
 - Intake stub in `ASSESSMENT_REPORT.md` (metadata filled by `change-intake`).
@@ -184,11 +173,9 @@ After the Assessment Report is approved (and optionally after CRs are generated)
   - Prioritized Recommendations (Critical / High / Medium / Low)
   - Generated Change Requests table (if applicable)
 - **Project Cache** (`PROJECT_CACHE.md`) at the project root, containing:
-  - Architecture map (layers or slices, contracts, key files)
-  - Domain map (aggregates, domain services, business rules)
-  - File index (config, entry points, key directories, test files)
-  - Key decisions and constraints
-  - Cache refresh log with full traceability
+  - Semantic current-state map of structure, component purpose, relationships, boundaries, and important flows
+  - Domain concepts, invariants, contracts, and active constraints
+  - Compact navigation index for key files and tests
 
 ### Mode 2 Acceptance Criteria
 - All three dimensions (or the scoped subset) have been systematically reviewed.
@@ -197,8 +184,8 @@ After the Assessment Report is approved (and optionally after CRs are generated)
 - The Executive Summary accurately reflects the project's health.
 - The user has reviewed and approved the Assessment Report.
 - Optional: Change Requests are generated for Critical and High findings and linked back to the report.
-- `PROJECT_CACHE.md` is generated (or updated) in the project root with all sections populated.
-- The cache refresh log records the assessment ID and date for traceability.
+- `PROJECT_CACHE.md` is generated or reconciled in the project root to explain the current state semantically.
+- The cache contains no expiry/freshness metadata or change-history log.
 
 ## Decoupling Rule
 

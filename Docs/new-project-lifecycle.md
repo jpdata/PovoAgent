@@ -118,7 +118,7 @@ flowchart LR
 | Skill  | `<pattern>-scaffold` (e.g., `flutter-scaffold`, `react-scaffold`)                        |
 | Agent  | PovoAgent (main)                                                                         |
 | Input  | Design documents                                                                         |
-| Output | Initialized project with correct folder and layer structure + initial `PROJECT_CACHE.md` |
+| Output | Initialized project with correct structure + initial `PROJECT_CACHE.md` and `PROJECT_HISTORY.md` |
 | Gate   | Project compiles with correct structure                                                  |
 
 **Purpose:** Initialize the project using the technology pattern's scaffold skill. Creates the folder structure, base files, configuration, and dependency manifest reflecting the designed architecture before any feature code is written.
@@ -197,7 +197,8 @@ flowchart LR
 | API contracts            | Design           | `docs/api-contracts.md` |
 | Data models              | Design           | `docs/data-models.md`   |
 | Project folder structure | Scaffold         | Project root            |
-| `PROJECT_CACHE.md`       | Scaffold         | Project root            |
+| `PROJECT_CACHE.md`       | Scaffold         | Project root; semantic current-state context |
+| `PROJECT_HISTORY.md`     | Scaffold         | Project root; notable-event timeline |
 | Feature code             | Implementation   | Per pattern conventions |
 | Test suite               | Testing          | Per pattern conventions |
 | Test report              | Testing          | `docs/test-report.md`   |
@@ -240,7 +241,7 @@ When the Planning phase produces `PROJECT_PLAN.md`, it includes the following ch
 - [ ] **M2** — Analysis complete: Analysis Plan reviewed and approved.
 - [ ] **M3** — Plan approved: `PROJECT_PLAN.md` confirmed by user.
 - [ ] **M4** — Design approved: Architecture and API contracts approved.
-- [ ] **M5** — Scaffold complete: Project compiles with correct layer structure and `PROJECT_CACHE.md` generated.
+- [ ] **M5** — Scaffold complete: Project compiles with correct structure; `PROJECT_CACHE.md` and initial `PROJECT_HISTORY.md` are created.
 - [ ] **M6** — Implementation complete: All core features implemented and decoupled.
 - [ ] **M7** — Tests passing: All unit and integration tests pass; coverage met.
 - [ ] **M8** — Review approved: No blocking violations remain.
@@ -249,7 +250,7 @@ When the Planning phase produces `PROJECT_PLAN.md`, it includes the following ch
 
 ## Deploying the Lifecycle to a Project
 
-Use the deploy script to copy the framework (platform instructions + lifecycle skills + pattern skills) into a target project:
+Use the deploy script to copy the framework (platform instructions, lifecycle and pattern skills, and project cache/history schemas) into a target project:
 
 ```powershell
 # Windows
@@ -259,7 +260,7 @@ Use the deploy script to copy the framework (platform instructions + lifecycle s
 ./deploy.sh --platform copilot --pattern flutter --target ~/projects/MyApp
 ```
 
-After deployment, the target project contains all lifecycle skills, pattern skills, and the platform-specific agent configuration. Start a new project by invoking PovoAgent and saying **"I have a new project"**.
+After deployment, the target project contains all lifecycle skills, pattern skills, project schemas under `templates/`, and the platform-specific agent configuration. Start a new project by invoking PovoAgent and saying **"I have a new project"**.
 
 ---
 
@@ -274,6 +275,6 @@ After deployment, the target project contains all lifecycle skills, pattern skil
 | `skills/implementation/SKILL.md`   | Implementation phase skill                                  |
 | `skills/testing/SKILL.md`          | Testing phase skill                                         |
 | `skills/review/SKILL.md`           | Review phase skill                                          |
-| `<pattern>-scaffold` skills        | Scaffold phase skill (generates initial `PROJECT_CACHE.md`) |
+| `<pattern>-scaffold` skills        | Scaffold phase skill (creates initial current-state cache and project history) |
 | `templates/povo.agent.md`          | Main agent template (Copilot)                               |
 | `templates/opencode/povo.agent.md` | Main agent template (OpenCode)                              |

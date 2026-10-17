@@ -26,8 +26,19 @@
 - Documentation must be written in English.
 - Each documentation entry should state what changed, why it changed, and which files were affected.
 - Documentation should be created or updated in the same task as the code or instruction change.
+- Dated entries below are a historical record of framework updates; the latest applicable entry defines current behavior.
 
 ## Documented Updates
+
+### 2026-10-17 - Project cache redefined as current context; history separated
+
+- Reframed `PROJECT_CACHE.md` as a living semantic explanation of the current project: component purpose, relationships, ownership, flows, boundaries, contracts, and active constraints. It is not a change log or exhaustive symbol inventory.
+- Removed time-based expiration, freshness states, assessment IDs, and cache refresh logs. Meaningful structural changes rewrite affected current-state sections; elapsed time alone does not make a cache stale.
+- Defined `PROJECT_HISTORY.md` as a separate, optional chronological record of notable events, decisions, and changes. It is created during scaffold and consulted only when historical context is relevant.
+- Updated shared lifecycle skills, all five pattern scaffold skills, platform instructions, agent templates, assessment/change-intake/review prompts, and lifecycle/assessment documentation to use the distinct lifecycles consistently.
+- Updated both deployment scripts to copy the cache and history schemas into each target project's `templates/` directory so deployed instructions can generate both files.
+- Why: the previous cache design mixed current project context with change chronology, making its primary purpose unclear and imposing artificial freshness checks. Separating the files keeps the cache useful for understanding the present while preserving historical context independently.
+- Affected files: `templates/project-cache.md`, `templates/project-history.md`, `skills/analysis/SKILL.md`, `skills/change-intake/SKILL.md`, `skills/design/SKILL.md`, `skills/specification/SKILL.md`, `skills/implementation/SKILL.md`, `skills/testing/SKILL.md`, `skills/review/SKILL.md`, all five `<pattern>-scaffold` skills, platform instructions, agent templates, VS Code prompts, `deploy.ps1`, `deploy.sh`, `Docs/project-cache-system.md`, `Docs/project-history.md`, `Docs/assessment-workflow.md`, `Docs/new-project-lifecycle.md`, `Docs/evolutionary-lifecycle.md`, `.github/project-memory.md`, `.github/copilot-memory.md`.
 
 ### 2026-09-19 - PovoAgent always analyzes and plans before execution
 

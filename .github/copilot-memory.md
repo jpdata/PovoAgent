@@ -53,26 +53,13 @@
 - Severity levels: Critical → Generate CR + fix now; High → Generate CR + current cycle; Medium → optional CR + next cycle; Low → document only.
 - Assessment is divergent (broad discovery) then convergent (targeted CRs), unlike other workflows that start with a specific change.
 
-## Project Cache System (2026-07-02)
+## Project Context Files (2026-10-17)
 
-- `PROJECT_CACHE.md` is a machine-generated, machine-read persistent snapshot of the target project's architecture, domain map, file layout, and symbol index.
-- `templates/project-cache.md` is the core schema template, now with **Symbol Index** and **Import/Export Map** sections to eliminate grep-based symbol location.
-- `templates/povo.agent.md` has a new **Project Cache** section defining lifecycle, freshness rules, and incremental update rules.
-- **All lifecycle skills** (design, implementation, testing, review, specification) now have a **Pre-Step** that reads `PROJECT_CACHE.md` before scanning the codebase.
-- `change-intake` already reads the cache (Pre-Intake Check). `analysis` already generates it (Mode 2, Step 8).
-- All four platform configs (Copilot, Claude, Gemini, OpenCode) now reference `PROJECT_CACHE.md`.
-- `opencode.json` includes `PROJECT_CACHE.md` in its instructions list.
-- New documentation: `Docs/project-cache-system.md` describes the full system, lifecycle, freshness rules, and migration guide.
-- Implementation repurposed the PROJECT_CACHE.md work originally done in parkinson_apps.
-
-## Project Cache (2026-06-20)
-
-- `templates/project-cache.md` defines the `PROJECT_CACHE.md` structure: Metadata, Architecture Map (CA layers or VSA slices + contracts), Domain Map, File Index, Key Decisions & Constraints, Cache Refresh Log.
-- `skills/analysis/SKILL.md` Mode 2, Step 2 reads `PROJECT_CACHE.md` first if fresh — avoids redundant file scans.
-- `skills/analysis/SKILL.md` Mode 2, Step 8 generates or updates `PROJECT_CACHE.md` after Assessment approval. Sets stale date (Last Updated + 30 days).
-- `skills/change-intake/SKILL.md` Pre-Intake Check reads `PROJECT_CACHE.md` as the first context source. If stale (>30 days), asks user about re-assessment.
-- Cache lifecycle: **Fresh ≤30 days** → all skills skip scans (~1-2 tool calls for context vs ~8-12 without). **Stale >30 days** → warn user. **Invalidated** → fall back to full scan.
-- `Docs/assessment-workflow.md` documents the full cache lifecycle with Mermaid decision flow and impact metrics.
+- `PROJECT_CACHE.md` is a living semantic explanation of current project structure, purpose, relationships, ownership, flows, contracts, boundaries, and constraints—not a change history or exhaustive symbol inventory.
+- Revise affected cache sections in place after meaningful changes to the current model. Do not expire by inactivity or add freshness states, assessment IDs, or a refresh log. Verify relevant cache claims against source.
+- `PROJECT_HISTORY.md` is a separate, optional timeline for notable events, decisions, and changes. Read it only when chronology or prior rationale matters; it is not a prerequisite for routine tasks.
+- All five scaffold skills create both files. Deploy scripts copy both schemas into the target project's `templates/` directory.
+- See `Docs/project-cache-system.md`, `Docs/project-history.md`, and `Docs/framework-ai-enhancement-phase.md`.
 
 ## Git Hooks Deploy (2026-06-20)
 

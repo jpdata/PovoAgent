@@ -10,9 +10,9 @@ Generate and execute test plans for each layer: presentation, business logic, an
 ## Workflow
 
 ### Pre-Step — Read Project Cache
-1. If `PROJECT_CACHE.md` exists, read it to locate test files, test directories, and the architecture map — this tells you where existing tests live and how the project is organized for test structuring.
-2. **If fresh**: Use the File Index (Test Files section) to find existing tests directly. Use the Symbol Index to find which classes need test coverage.
-3. **If stale or absent**: Proceed without it; scan the project structure manually.
+1. If `PROJECT_CACHE.md` exists, use it as a starting map of system boundaries, important flows, and relevant test locations.
+2. Verify the affected test and implementation structure against the current project; the cache is context, not a substitute for source evidence.
+3. If absent, inspect the project directly. Do not classify the cache by age or read `PROJECT_HISTORY.md` unless historical context is relevant.
 
 ### Step 0 — Confirm Architecture Style
 Read the Design Document to identify the architecture style. All test organization follows the style below.
@@ -81,13 +81,9 @@ Read the Design Document to identify the architecture style. All test organizati
 
 ## Update Project Cache
 
-After completing the testing, update `PROJECT_CACHE.md` incrementally (if it exists):
+After testing, revise `PROJECT_CACHE.md` only if the change materially alters the semantic project map (for example, a new test boundary or newly documented end-to-end flow). Keep test navigation concise and describe what the tests protect; do not append a dated update or change log.
 
-1. Append a new entry to the **Cache Refresh Log** with the current date, the trigger (e.g., "Testing of <feature>"), and a short changes summary.
-2. Update the **File Index** (Test Files section) with any new or changed test files and directories.
-3. Update the **Symbol Index** with any new or changed symbols introduced by the tests.
-
-If `PROJECT_CACHE.md` does not exist yet, generate it from `templates/project-cache.md` after the task and suggest it to the user.
+Append a concise `PROJECT_HISTORY.md` entry only when testing completes a notable milestone or validates a significant change worth preserving in the timeline. Routine test runs do not need history entries.
 
 ## Pattern Reference
 For technology-specific testing details (test commands, coverage tools, mocking libraries), consult the active pattern's skills and `conventions.md`.
