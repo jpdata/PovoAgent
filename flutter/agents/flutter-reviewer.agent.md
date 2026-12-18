@@ -1,4 +1,5 @@
 ---
+name: flutter-reviewer
 description: 'Flutter code reviewer. Use when reviewing Flutter/Dart code (frontend and Serverpod or Dart Frog backend) for decoupling violations, architecture compliance, naming conventions, or best practices. Validates that domain has no Flutter imports, data does not import presentation, and presentation does not import data directly.'
 tools: [read, search]
 ---

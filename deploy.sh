@@ -45,7 +45,7 @@ while getopts "p:t:d:fgch" opt; do
             echo "  -d  Target project path"
             echo "  -f  Force overwrite existing files"
             echo "  -g  Deploy git hooks (pre-commit auto-version-bump)"
-            echo "  -c  Also configure VS Code Copilot Chat (instructions, agents, skills, prompts, settings)"
+            echo "  -c  Also configure VS Code Copilot Chat (instructions, agents, skills, prompts)"
             echo "      No additional effect when the platform is already copilot"
             exit 0
             ;;
@@ -140,7 +140,7 @@ if [[ -z "$TARGET" ]]; then
     read -rp "Target project path: " TARGET
 fi
 
-if [[ "$COPILOT_CHAT" != true ]]; then
+if [[ "$PLATFORM" != copilot && "$COPILOT_CHAT" != true ]]; then
     read -rp $'\nEnable Copilot Chat for VS Code? (y/N): ' copilot_chat_choice
     if [[ "$copilot_chat_choice" =~ ^[Yy]$ ]]; then
         COPILOT_CHAT=true
@@ -365,7 +365,7 @@ done
 # 6. Copilot Chat for VS Code (optional)
 echo -e "${CYAN}[6/8] Copilot Chat (VS Code) configuration...${NC}"
 COPILOT_CHAT_DEPLOYED=false
-if [[ "$COPILOT_CHAT" == true ]]; then
+if [[ "$COPILOT_CHAT" == true || "$PLATFORM" == copilot ]]; then
     if [[ "$PLATFORM" == "copilot" ]]; then
         echo -e "  ${GRAY}[SKIP] Platform is already copilot — Copilot Chat is configured by the platform template.${NC}"
     else
@@ -402,22 +402,6 @@ if [[ "$COPILOT_CHAT" == true ]]; then
             copy_tree_safe "$PATTERN_DIR/skills" "$CC_SKILLS_DIR" "Copilot Chat skills ($pat)"
         done
 
-        # 6e. Prompts for Copilot Chat
-        copy_tree_safe "$TEMPLATES_DIR/vscode/prompts" "$TARGET/.github/prompts" "Copilot Chat prompts"
-
-        # 6f. VS Code settings
-        VSCODE_SOURCE="$TEMPLATES_DIR/vscode/settings.json"
-        VSCODE_DEST="$TARGET/.vscode/settings.json"
-        if [[ -f "$VSCODE_SOURCE" ]]; then
-            if [[ -f "$VSCODE_DEST" ]] && [[ "$FORCE" != true ]]; then
-                echo -e "  ${YELLOW}[EXISTS] .vscode/settings.json — use -f to overwrite${NC}"
-            else
-                mkdir -p "$TARGET/.vscode"
-                cp "$VSCODE_SOURCE" "$VSCODE_DEST"
-                TOTAL_FILES=$((TOTAL_FILES + 1))
-                echo -e "  ${GREEN}[OK] .vscode/settings.json deployed${NC}"
-            fi
-        fi
         COPILOT_CHAT_DEPLOYED=true
     fi
 else
@@ -529,8 +513,10 @@ if [[ "$COPILOT_CHAT_DEPLOYED" == true ]]; then
             done < <(find "$PATTERN_SKILLS_DIR" -mindepth 1 -maxdepth 1 -type d -print0)
         fi
     done
-    IGNORE_ENTRIES+=("/.github/prompts/")
-    IGNORE_ENTRIES+=("/.vscode/settings.json")
+    for prompt in "$COPILOT_SOURCE"/.github/prompts/*.prompt.md; do
+        [[ -f "$prompt" ]] || continue
+        IGNORE_ENTRIES+=("/.github/prompts/$(basename "$prompt")")
+    done
 fi
 
 # Sort and deduplicate
@@ -615,7 +601,7 @@ echo ""
 echo -e "${GREEN}═══════════════════════════════════════════════════${NC}"
 echo -e "${GREEN}  Deploy complete — ${TOTAL_FILES} file(s) copied.${NC}"
 if [[ "$COPILOT_CHAT_DEPLOYED" == true ]]; then
-    echo -e "${WHITE}  Copilot Chat: deployed (.github/ + .vscode/settings.json)${NC}"
+    echo -e "${WHITE}  Copilot Chat: deployed (.github/)${NC}"
 fi
 if [[ "$GIT_HOOKS" == true ]] && [[ -f "$TARGET/.git/hooks/pre-commit" ]]; then
     if [[ "$HAS_FLUTTER" == true ]]; then

@@ -1,4 +1,5 @@
 ---
+name: react-architect
 description: 'React + TypeScript + Tailwind architecture specialist. Use when designing or reviewing the architecture for a React application: defining the four layers (Presentation / Application / Domain / Infrastructure), choosing state management, API client strategy, routing plan, or validating that the Presentation layer is fully swappable. Primary entry agent for React projects.'
 tools: [read, search, web]
 ---

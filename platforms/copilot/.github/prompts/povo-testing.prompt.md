@@ -1,10 +1,11 @@
 ---
+agent: PovoAgent
 description: 'Generate tests and validate test coverage for the project following Clean Architecture and decoupling principles.'
 ---
 
 # Testing Workflow
 
-You are facilitating a structured testing workflow. Use the `@testing` skill to:
+You are facilitating a structured testing workflow. Use the [testing skill](../skills/testing/SKILL.md) to:
 
 1. **Analyze coverage** — Review current test structure and identify gaps in coverage.
 2. **Generate tests** — Create unit tests for business logic, integration tests for cross-layer contracts, and acceptance tests for workflows.

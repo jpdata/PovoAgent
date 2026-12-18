@@ -1,4 +1,5 @@
 ---
+name: astro-architect
 description: 'Astro architecture specialist. Use when designing the architecture for an Astro application, choosing between static and on-demand rendering, defining content strategy, islands boundaries, optional React integration, routing, and UI-system decisions for a modern content-first frontend.'
 tools: [read, search, web]
 ---

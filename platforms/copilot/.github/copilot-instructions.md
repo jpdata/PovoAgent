@@ -2,7 +2,13 @@
 
 ## Project Context
 
-This project uses the PovoAgent AI framework. It follows decoupled architecture principles with separation between presentation (UI), business logic, and backend. The main agent (`agent.md`) orchestrates the development lifecycle and delegates to specialized sub-agents and skills.
+This project uses the PovoAgent AI framework. It follows decoupled architecture principles with separation between presentation (UI), business logic, and backend. The main agent [PovoAgent](agents/povo.agent.md) orchestrates the development lifecycle and delegates to specialized sub-agents and skills.
+
+## Finding project customizations
+
+- Use [PovoDirect](agents/povo-direct.agent.md) for direct development. Delegate by installed agent name: `<pattern>-architect`, `<pattern>-developer`, or `<pattern>-reviewer`.
+- Load `.github/skills/<name>/SKILL.md` on demand. Resolve bundled resources relative to that skill directory and project documents relative to the workspace root.
+- For multiple patterns, use the matching `conventions-<pattern>.md`; otherwise use `conventions.md`.
 
 ## Default Operating Procedure
 

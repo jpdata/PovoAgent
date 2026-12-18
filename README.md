@@ -156,10 +156,11 @@ The framework includes a `hooks/pre-commit` script that **auto-increments the pa
 
 **Interactive mode:** The deploy scripts will ask if you want to deploy hooks when no `-GitHooks` / `-g` flag is provided.
 
-## Copilot Chat Integration (Optional)
+## Copilot Chat integration
+
+Copilot includes the [full layout](Docs/copilot-chat-deploy.md) by default.
 
 Enable **GitHub Copilot Chat** for VS Code integration alongside any AI platform. When enabled, the deploy scripts add:
-- VS Code settings (`.vscode/settings.json`) — enables prompt files and points to instruction locations.
 - Copilot instructions (`.github/copilot-instructions.md`) — framework guidance for Copilot Chat.
 - Copilot agents (`.github/agents/`) — main agent + pattern-specific sub-agents for use in chat.
 - Copilot skills (`.github/skills/`) — lifecycle and pattern-specific skills available to agents.
@@ -185,8 +186,8 @@ This allows your AI platform (codex, claude, etc.) to coexist with Copilot Chat 
 
 - If the primary platform is **not** copilot, adds Copilot Chat infrastructure alongside it.
 - If the primary platform **is** copilot, the `-CopilotChat` flag is a no-op (already included).
-- Copilot Chat files land in `.github/` and `.vscode/` — separate from platform-specific files (e.g., `.codex/`, `.claude/`).
-- On each `git commit`, both platform and Copilot Chat versions are tracked in `.gitignore`.
+- Copilot Chat files land in `.github/` without changing VS Code settings — separate from platform-specific files (e.g., `.codex/`, `.claude/`).
+- Deployment lists generated files in `.gitignore`; commit customizations explicitly for remote use.
 
 **Interactive mode:** The deploy scripts can ask interactively if you want to enable Copilot Chat when the flag is not provided.
 
@@ -197,7 +198,7 @@ The deploy process:
 3. Copies **lifecycle skills** into the platform's skills directory and the cache/history schemas (`project-cache.md`, `project-history.md`) into the target's `templates/` directory.
 4. Copies the **pattern's conventions** (`conventions.md`) into the target root.
 5. Copies the **pattern's agents and skills** into their platform-specific locations.
-6. Optionally deploys **Copilot Chat** integration (`.github/`, `.vscode/settings.json`, prompts) if `-CopilotChat` / `-c` flag is set. Skipped if primary platform is already copilot.
+6. Optionally deploys **Copilot Chat** integration (`.github/`, including prompts) if `-CopilotChat` / `-c` flag is set. Skipped if primary platform is already copilot.
 7. Updates **`.gitignore`** in the target to exclude all deployed framework files (uses `# -- PovoAgent BEGIN/END --` markers so re-deploys update the section). If no `.git` repo is detected, a warning is shown.
 8. Optionally deploys **git hooks** (pre-commit auto-version-bump) to `.git/hooks/pre-commit` if the `-GitHooks` / `-g` flag is set or chosen interactively.
 

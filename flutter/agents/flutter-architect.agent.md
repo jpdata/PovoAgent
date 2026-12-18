@@ -1,4 +1,5 @@
 ---
+name: flutter-architect
 description: 'Flutter architecture specialist. Use when designing the architecture for a Flutter app (frontend and Serverpod or Dart Frog backend), defining layer boundaries, choosing state management, planning API contracts, or making technology decisions for a Flutter project.'
 tools: [read, search, web]
 ---

@@ -1,4 +1,5 @@
 ---
+name: react-reviewer
 description: 'React + TypeScript code reviewer. Use when reviewing React components, hooks, repositories, or services for layer-boundary violations, SOLID compliance, Clean Architecture adherence, naming conventions, Tailwind CSS usage, or modern React practices.'
 tools: [read, search]
 ---

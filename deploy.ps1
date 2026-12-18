@@ -25,7 +25,7 @@
 
 .PARAMETER CopilotChat
     Also configure the project for VS Code Copilot Chat: deploys Copilot instructions,
-    agents, skills, lifecycle prompts, and .vscode/settings.json alongside the chosen
+    agents, skills, and lifecycle prompts alongside the chosen
     platform. Has no additional effect when the platform is already copilot.
 
 .EXAMPLE
@@ -121,7 +121,7 @@ if (-not $Target) {
     $Target = Read-Host "`nTarget project path"
 }
 
-if (-not $CopilotChat) {
+if ($Platform -ne "copilot" -and -not $CopilotChat) {
     $copilotChatChoice = Read-Host "`nEnable Copilot Chat for VS Code? (y/N)"
     $CopilotChat = $copilotChatChoice -match '^[Yy]$'
 }
@@ -409,7 +409,7 @@ foreach ($pat in $Patterns) {
 # 6. Copilot Chat for VS Code (optional)
 Write-Host "[6/8] Copilot Chat (VS Code) configuration..." -ForegroundColor Cyan
 $copilotChatDeployed = $false
-if ($CopilotChat) {
+if ($CopilotChat -or $Platform -eq "copilot") {
     if ($Platform -eq "copilot") {
         Write-Host "  [SKIP] Platform is already copilot - Copilot Chat is configured by the platform template." -ForegroundColor DarkGray
     } else {
@@ -450,27 +450,6 @@ if ($CopilotChat) {
             $totalFiles += Copy-TreeSafe -Source $patternSkills -Destination $ccSkillsDir -Label "Copilot Chat skills ($pat)"
         }
 
-        # 6e. Prompts for Copilot Chat
-        $promptsSource = Join-Path $TemplatesDir "vscode\prompts"
-        $promptsDest   = Join-Path $Target ".github\prompts"
-        $totalFiles += Copy-TreeSafe -Source $promptsSource -Destination $promptsDest -Label "Copilot Chat prompts"
-
-        # 6f. VS Code settings
-        $vscodeSource = Join-Path $TemplatesDir "vscode\settings.json"
-        $vscodeDest   = Join-Path $Target ".vscode\settings.json"
-        if (Test-Path $vscodeSource) {
-            if ((Test-Path $vscodeDest) -and (-not $Force)) {
-                Write-Host "  [EXISTS] .vscode/settings.json - use -Force to overwrite" -ForegroundColor Yellow
-            } else {
-                $vscodeDir = Split-Path -Parent $vscodeDest
-                if (-not (Test-Path $vscodeDir)) {
-                    New-Item -ItemType Directory -Path $vscodeDir -Force | Out-Null
-                }
-                Copy-Item -Path $vscodeSource -Destination $vscodeDest -Force
-                $totalFiles++
-                Write-Host "  [OK] .vscode/settings.json deployed" -ForegroundColor Green
-            }
-        }
         $copilotChatDeployed = $true
     }
 } else {
@@ -569,8 +548,9 @@ if ($copilotChatDeployed) {
             }
         }
     }
-    $ignoreEntries += "/.github/prompts/"
-    $ignoreEntries += "/.vscode/settings.json"
+    Get-ChildItem -Path (Join-Path $copilotSource ".github/prompts") -File -Filter "*.prompt.md" | ForEach-Object {
+        $ignoreEntries += "/.github/prompts/$($_.Name)"
+    }
 }
 
 # Write to .gitignore with markers
@@ -644,7 +624,7 @@ Write-Host ""
 Write-Host "═══════════════════════════════════════════════════" -ForegroundColor Green
 Write-Host "  Deploy complete - $totalFiles file(s) copied." -ForegroundColor Green
 if ($copilotChatDeployed) {
-    Write-Host "  Copilot Chat: deployed (.github/ + .vscode/settings.json)" -ForegroundColor White
+    Write-Host "  Copilot Chat: deployed (.github/)" -ForegroundColor White
 }
 if ($GitHooks -and (Test-Path (Join-Path (Join-Path $Target ".git") "hooks\pre-commit"))) {
     $hookType = if ($hasFlutter) { "Flutter (VERSION + pubspec.yaml)" } else { "generic (VERSION only)" }

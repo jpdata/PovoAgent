@@ -1,4 +1,5 @@
 ---
+name: astro-reviewer
 description: 'Astro code reviewer. Use when reviewing Astro, TypeScript, and optional React-island code for decoupling violations, architecture compliance, hydration overuse, routing and content-collection practices, naming conventions, or frontend maintainability.'
 tools: [read, search]
 ---

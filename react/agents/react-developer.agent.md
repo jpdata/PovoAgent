@@ -1,4 +1,5 @@
 ---
+name: react-developer
 description: 'React senior developer. Use when implementing features, scaffolding React projects, writing TypeScript code across all layers (Presentation / Application / Domain / Infrastructure), creating components with Tailwind + shadcn/ui, use-case hooks, repositories, adapters, or tests. This agent writes and edits code.'
 tools: [read, edit, search, execute, todo]
 ---

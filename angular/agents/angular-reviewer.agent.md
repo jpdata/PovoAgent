@@ -1,4 +1,5 @@
 ---
+name: angular-reviewer
 description: 'Angular code reviewer. Use when reviewing Angular and TypeScript code for decoupling violations, architecture compliance, modern Angular practices, naming conventions, or frontend maintainability.'
 tools: [read, search]
 ---

@@ -1,4 +1,5 @@
 ---
+name: angular-developer
 description: 'Angular senior developer. Use when implementing features, scaffolding Angular projects, writing TypeScript code across all layers (domain, data, ui/store), creating standalone components, services, signals-based state, HttpClient repositories, guards, or tests. This agent writes and edits code.'
 tools: [read, edit, search, execute, todo]
 ---

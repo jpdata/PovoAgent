@@ -4,6 +4,10 @@
 > **Applies to:** All supported platforms and technology patterns
 > **Template:** `templates/project-cache.md`
 
+## Copilot discovery
+
+In a [Copilot deployment](copilot-chat-deploy.md), resolve `PROJECT_CACHE.md` and `templates/project-cache.md` from the project root, not relative to an agent, prompt or skill. The cache is not automatically loaded as repository instructions. Read relevant sections when needed and verify them against source.
+
 ## Purpose
 
 `PROJECT_CACHE.md` is a living, semantic description of a project's **current structure and meaning**. It helps an agent understand:

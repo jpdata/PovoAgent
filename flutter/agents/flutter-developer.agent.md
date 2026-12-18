@@ -1,4 +1,5 @@
 ---
+name: flutter-developer
 description: 'Flutter senior developer. Use when implementing features, scaffolding Flutter projects (including a Serverpod or Dart Frog backend), writing Dart code across all layers (domain, data, presentation) and the backend package, creating widgets, ViewModels/Cubits, use cases, repositories, or writing tests in a Flutter Clean Architecture project. This agent writes and edits code.'
 tools: [read, edit, search, execute, todo]
 ---

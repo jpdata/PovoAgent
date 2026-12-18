@@ -1,4 +1,5 @@
 ---
+name: astro-developer
 description: 'Astro senior developer. Use when implementing pages, layouts, components, islands, content collections, API routes, service modules, or adapters in an Astro project. This agent writes and edits code for static, hybrid, and on-demand rendered Astro applications.'
 tools: [read, edit, search, execute, todo]
 ---

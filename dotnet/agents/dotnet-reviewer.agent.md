@@ -1,4 +1,5 @@
 ---
+name: dotnet-reviewer
 description: '.NET code reviewer. Use when reviewing C#/.NET code for decoupling violations, architecture compliance, naming conventions, or best practices. Validates that Domain has no framework dependencies, Infrastructure does not import Presentation, and Presentation does not import Infrastructure directly.'
 tools: [read, search]
 ---

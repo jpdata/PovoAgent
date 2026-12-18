@@ -1,4 +1,5 @@
 ---
+name: angular-architect
 description: 'Angular architecture specialist. Use when designing the architecture for an Angular application, defining feature boundaries, choosing rendering mode, planning routing, state, forms, and UI system decisions for a modern TypeScript frontend.'
 tools: [read, search, web]
 ---

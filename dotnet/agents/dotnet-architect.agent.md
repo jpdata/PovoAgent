@@ -1,4 +1,5 @@
 ---
+name: dotnet-architect
 description: '.NET architecture specialist. Use when designing the architecture for a .NET application, defining layer boundaries, choosing patterns (Web API, MAUI, Blazor), planning API contracts, or making technology decisions for a C# project.'
 tools: [read, search, web]
 ---
